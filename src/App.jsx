@@ -12,7 +12,8 @@ function App(){
   const [course, setCourse] = useState('')
   const [isEdit, setIsEdit] = useState(false)
   const [editId, setEditId] = useState('')
-  const BakendUrl = "https://student-management-backend-ed84.onrender.com"
+  const BackendUrl = (import.meta.env.VITE_API_URL || "https://student-management-backend-ed84.onrender.com").replace(/\/$/, "")
+  const studentsUrl = `${BackendUrl}/student`
 
 
     // -> at initially it has empty lsit after fatch data from API it will store in that list
@@ -23,7 +24,7 @@ function App(){
     // 'await' will wait untill data will come through API. bacuse of this line compiler will wiat for response.
     // 'async' will run that function seperately like parallel execution with exectution of main project
   async function fatchAllStudents() {
-    const response = await axios.get(BakendUrl) // it will call API in backend
+    const response = await axios.get(studentsUrl) // it will call API in backend
     const result = response.data  
     setStudent(result)
     
@@ -52,13 +53,14 @@ function App(){
 
   async function submitForm(){
     if(isEdit){
-      const response = await axios.put(`http://127.0.0.1:8000/student/${editId}`, {id:id , name:name , course:course} )  // it will convert data into JSON formate
+      const response = await axios.put(`${studentsUrl}/${editId}`, {id:id , name:name , course:course} )  // it will convert data into JSON formate
       window.alert(response.data.detail)
     }
     else{
-      const response = await axios.post(BakendUrl, {id:id , name:name , course:course} )  // it will convert data into JSON formate
+      const response = await axios.post(studentsUrl, {id:id , name:name , course:course} )  // it will convert data into JSON formate
       window.alert(response.data.detail)
     }
+    fatchAllStudents()
   }
 
   function editData(s){
@@ -70,7 +72,7 @@ function App(){
   }
 
   async function deleteData(id){
-    const response = await axios.delete(`http://127.0.0.1:8000/student/${id}`)
+    const response = await axios.delete(`${studentsUrl}/${id}`)
     fatchAllStudents()
     window.alert(response.data.detail)
   }
@@ -84,7 +86,7 @@ function App(){
         <input type="text" placeholder="NAME" onChange={saveName} value={name}></input>
         <input type="text" placeholder="COURSE" onChange={saveCourse} value={course}></input>
 
-        <button onClick={() => submitForm()}>{isEdit ? "UPDATE" : "Submit"}</button>
+        <button type="button" onClick={() => submitForm()}>{isEdit ? "UPDATE" : "Submit"}</button>
 
         <p></p>
       </form>
