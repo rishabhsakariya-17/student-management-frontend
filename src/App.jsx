@@ -12,7 +12,7 @@ function App(){
   const [course, setCourse] = useState('')
   const [isEdit, setIsEdit] = useState(false)
   const [editId, setEditId] = useState('')
-  const BakendUrl = " https://student-management-backend-ed84.onrender.com"
+  const BakendUrl = "https://student-management-backend-ed84.onrender.com"
 
 
     // -> at initially it has empty lsit after fatch data from API it will store in that list
